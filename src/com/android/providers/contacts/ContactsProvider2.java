@@ -5164,6 +5164,9 @@ public class ContactsProvider2 extends AbstractContactsProvider
                 mDirectoryCacheValid = true;
             }
 
+            if (directoryId == null || directoryId.equals("null")) {
+                return mDirectoryCache.get(String.valueOf(Directory.DEFAULT));
+            }
             return mDirectoryCache.get(directoryId);
         }
     }
